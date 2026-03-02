@@ -209,7 +209,7 @@ prepare() {
   if [[ $1 -gt 0 ]]; then
     files=$(wc -l $tmpfile|cut -d' ' -f1)
     awk 'BEGIN{FS="*";ORS="\0"}{print $'$1'}' $tmpfile >$tmpfile.0
-    total=$(du -b --files0-from=$tmpfile.0 2>/dev/null|awk '{s+=$1;print($1)>"'$tmpfile.1'"}END{print s}')
+    total=$(du -b -l --files0-from=$tmpfile.0 2>/dev/null|awk '{s+=$1;print($1)>"'$tmpfile.1'"}END{print s}')
     [[ -z $total || $total -eq 0 ]] && total=1
   else
     files=$(grep -c '^# file' $tmpfile)
