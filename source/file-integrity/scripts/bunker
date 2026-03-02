@@ -216,10 +216,28 @@ prepare() {
   fi
 }
 
+# Associative array:
+# maps inode number -> calculated hash key
+# avoids recalculating hash for hardlinked files (same inode)
+declare -A inode_key_cache
+
 calculate() {
+
+  # Get inode number of the file
+  # Files with the same inode (hard links) share identical content
+  inode=$(stat -c %i "$file")
+
   declare -a filestat=($(stat -c "%Y %s" "$file"))
   filedate=${filestat[0]}
   filesize=${filestat[1]}
+
+  # If hash for this inode was already calculated,
+  # reuse cached value and skip expensive hashing
+  if [[ -n "${inode_key_cache[$inode]}" ]]; then
+    key=${inode_key_cache[$inode]}
+    return
+  fi
+
   if [[ $con -eq 0 ]]; then # don't waste ressources if no console output requested
     key=$($exec $argv "$file")
     key=${key%% *}
@@ -235,6 +253,9 @@ calculate() {
       key=${key%% *}
     fi
   fi
+
+  # Store calculated hash in cache for this inode
+  inode_key_cache[$inode]=$key
 }
 
 # Convert value to bytes, used in find
