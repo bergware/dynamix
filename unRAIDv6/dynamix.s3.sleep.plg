@@ -7,7 +7,7 @@
 <!ENTITY launch    "Settings/SleepSettings">
 <!ENTITY pluginURL "https://raw.githubusercontent.com/unraid/dynamix/master/unRAIDv6/&name;.plg">
 <!ENTITY source    "/boot/config/plugins/&name;/&name;">
-<!ENTITY MD5       "adcde452695aeba4fb205688b5ce7b40">
+<!ENTITY MD5       "71ce7a187c6943feaef3f369071199f7">
 ]>
 
 <PLUGIN name="&name;" author="&author;" version="&version;" launch="&launch;" pluginURL="&pluginURL;" min="6.9.0">
@@ -208,7 +208,7 @@ fi
 
 <!-- SOURCE PACKAGE -->
 <FILE Name="&source;.txz" Run="upgradepkg --install-new --reinstall">
-<URL>https://raw.githubusercontent.com/unraid/dynamix/master/archive/&name;.txz</URL>
+<URL>https://raw.githubusercontent.com/unraid/dynamix/275bd2194ec62c9a78c72c2b19df050ed5421c15/archive/&name;.txz</URL>
 <MD5>&MD5;</MD5>
 </FILE>
 

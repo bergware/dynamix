@@ -81,7 +81,7 @@ fi
 
 <!-- SOURCE PACKAGE -->
 <FILE Name="&source;.txz" Run="upgradepkg --install-new --reinstall">
-<URL>https://raw.githubusercontent.com/unraid/dynamix/master/archive/&name;.txz</URL>
+<URL>https://raw.githubusercontent.com/unraid/dynamix/2cbcad641822aaff26e58cf4c0ee8bd504597ea0/archive/&name;.txz</URL>
 <MD5>&MD5;</MD5>
 </FILE>
 
